@@ -8,17 +8,17 @@ TABLE OF CONTENTS
 
   SECTION                          LINE RANGE       WHAT IT DOES
   ------------------------------ ---------------  ------------------------------
-  1) Libraries (#include)          141-144        printf/scanf, string, bool
-  2) Macro (#define MAX_STUDENTS)  153            Max number of students constant
-  3) enum Day                      170-179        Days of the week (named constants)
-  4) union ContactInfo             204-215        Phone OR section - SAME memory
-  5) struct Student                240-254        All fields of one student record
-  6) clearInputBuffer()            263-278        Flushes leftover stdin input
-  7) dayName()                     290-307        enum Day -> human-readable string
-  8) inputStudent()                337-444        Reads keyboard input + validates it
-  9) displayStudent()              468-546        Prints the record + memory addresses
- 10) showSizeComparison()          562-615        struct vs union size comparison
- 11) main()                        628-671        Program entry point
+  1) Libraries (#include)          141-147        printf/scanf, string, bool, exit
+  2) Macro (#define MAX_STUDENTS)  154            Max number of students constant
+  3) enum Day                      171-180        Days of the week (named constants)
+  4) union ContactInfo             205-216        Phone OR section - SAME memory
+  5) struct Student                241-255        All fields of one student record
+  6) clearInputBuffer()            264-280        Flushes leftover stdin input
+  7) dayName()                     292-309        enum Day -> human-readable string
+  8) inputStudent()                339-446        Reads keyboard input + validates it
+  9) displayStudent()              470-548        Prints the record + memory addresses
+ 10) showSizeComparison()          564-617        struct vs union size comparison
+ 11) main()                        630-673        Program entry point
 
   TERM                ITS MEANING (short)
   -----------------  --------------------------------------------------------
@@ -144,6 +144,7 @@ HOW TO RUN:
 #include <stdbool.h> /* Introduced in C99: defines the bool, true, false
                         keywords. Without this header, C has no real boolean
                         type; you would use a plain int holding 0/1 instead. */
+#include <stdlib.h>  /* exit(): ends the program cleanly when input runs out (EOF). */
 
 /* ---- MACRO DEFINITION (#define) ----
    #define: defines a symbolic constant / macro. Before compiling, the
@@ -275,6 +276,7 @@ static void clearInputBuffer(void)
          discarding characters each time. */
       ; /* empty loop body: all the work already happens in the condition
            above - nothing else needs to be done here. */
+   if (c == EOF) { printf("\n  Input ended. Exiting.\n"); exit(0); } /* no more input: stop instead of retrying forever */
 }
 
 /* =================================================================================
